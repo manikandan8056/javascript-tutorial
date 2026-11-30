@@ -204,6 +204,27 @@
 // console.log(checkAnagram("listen", "silent")); // This is anagram
 // console.log(checkAnagram("hello", "world"));// This is not a anagram
 
+// function groupAnagrams(arr) {
+//     const map = new Map();
+
+//     for (let str of arr) {
+//         // Sort characters to create a common key
+//         let key = str.split("").sort().join("");
+
+//         if (!map.has(key)) {
+//             map.set(key, []);
+//         }
+
+//         map.get(key).push(str);
+//     }
+
+//     return Array.from(map.values());
+// }
+
+// const input = ["ab", "BarProp", "abc", "ba"]; // [["ab", "ba"], ["BarProp"], ["abc"]]
+
+// console.log(groupAnagrams(input));
+
 // function longestWord(str){
 //     let currentWord = '';
 //     let longestWord = '';
