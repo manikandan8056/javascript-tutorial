@@ -52,9 +52,9 @@ This repository contains a structured roadmap for preparing JavaScript coding in
 - [✅] Majority element
 - [✅] Next greater element 
 - [✅] Stock Buy & Sell
-- [ ] Rain Water Trapping
-- [ ] Sliding Window Maximum
-- [ ] Longest Consecutive Sequence
+- [✅] Rain Water Trapping
+- [✅] Sliding Window Maximum
+- [✅] Longest Consecutive Sequence
 - [✅] Bubble Sort, Selection Sort, Insertion Sort (without predefined functions)
 
 ---
