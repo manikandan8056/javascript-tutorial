@@ -19,32 +19,32 @@
 // console.log(maxSlidingWindow([1, 3, -1, -3, 5, 3, 6, 7], 3)); // Output: [3, 3, 5, 5, 6, 7]
 
 
-// Use a Deque (Double Ended Queue).
-function maxSlidingWindow(nums, k) {
+// Use a Deque (Double Ended Queue)
+function maxSlidingWindow(arr, k) {
 
-    // return new Array(nums.length);
-    let deque = new Array(nums.length);
+    let deque = new Array(arr.length); // [ <8 empty items> ]
     let head = 0;
     let tail = 0;
     let result = [];
 
-    for (let i = 0; i < nums.length; i++) {
+    for(let i = 0; i < arr.length; i++){
 
         // Remove expired indices
-        if (head < tail && deque[head] <= i - k) {
+        if(head < tail && deque[head] <= i - k){
             head++;
         }
 
         // Remove smaller elements
-        while (head < tail && nums[deque[tail - 1]] <= nums[i]) {
+        while(head < tail && arr[deque[tail - 1]] <= arr[i]){
             tail--;
         }
-
+        
         deque[tail++] = i;
+        console.log("deque:", deque, "head:", head, "tail:", tail);
 
         // Get maximum
-        if (i >= k - 1) {
-            result.push(nums[deque[head]]);
+        if(i >= k - 1){
+            result.push(arr[deque[head]]);
         }
     }
 
