@@ -8,10 +8,7 @@ function minWindow(s, t) {
     const frequency = new Map();
 
     for (let char of t) {
-        frequency.set(
-            char,
-            (frequency.get(char) || 0) + 1
-        );
+        frequency.set(char,(frequency.get(char) || 0) + 1);
     }
 
     let left = 0;
