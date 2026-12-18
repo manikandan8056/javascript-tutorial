@@ -48,41 +48,75 @@ const target = [
 // Your task:
 
 // Implement:
-function reconcileTransactions(source, target) {
-  const matched = [];
-  const mismatched = [];
-  const missing = [];
-  const extra = [];
-    // return new Map(target.map(transaction => [transaction.id, transaction]));
-  const targetById = new Map(target.map(transaction => [transaction.id, transaction]));
-  const sourceIds = new Set();
+// function reconcileTransactions(source, target) {
+//   const matched = [];
+//   const mismatched = [];
+//   const missing = [];
+//   const extra = [];
+//     // return new Map(target.map(transaction => [transaction.id, transaction]));
+//   const targetById = new Map(target.map(transaction => [transaction.id, transaction]));
+//   const sourceIds = new Set();
 
-  for (const sourceTransaction of source) {
-    sourceIds.add(sourceTransaction.id);
+//   for (const sourceTransaction of source) {
+//     sourceIds.add(sourceTransaction.id);
 
-    const targetTransaction = targetById.get(sourceTransaction.id);
+//     const targetTransaction = targetById.get(sourceTransaction.id);
 
-    if (!targetTransaction) {
-      missing.push(sourceTransaction);
-    } else if (sourceTransaction.amount === targetTransaction.amount) {
-      matched.push(sourceTransaction);
-    } else {
-      mismatched.push({
-        id: sourceTransaction.id,
-        sourceAmount: sourceTransaction.amount,
-        targetAmount: targetTransaction.amount
-      });
+//     if (!targetTransaction) {
+//       missing.push(sourceTransaction);
+//     } else if (sourceTransaction.amount === targetTransaction.amount) {
+//       matched.push(sourceTransaction);
+//     } else {
+//       mismatched.push({
+//         id: sourceTransaction.id,
+//         sourceAmount: sourceTransaction.amount,
+//         targetAmount: targetTransaction.amount
+//       });
+//     }
+//   }
+
+//   for (const targetTransaction of target) {
+//     if (!sourceIds.has(targetTransaction.id)) {
+//       extra.push(targetTransaction);
+//     }
+//   }
+
+//   return { matched, mismatched, missing, extra };
+// }
+function reconcileTransactions(source, target){
+    const matched = [];
+    const mismatched = [];
+    const missing = [];
+    const extra = [];
+    let targetID = new Map(target.map(transection => [transection.id, transection]));
+    let sourceID = new Set();
+    for(let sourceTransaction of source){
+        sourceID.add(sourceTransaction.id);
+        let targetTransaction = targetID.get(sourceTransaction.id);
+        if(!targetTransaction){
+            missing.push(sourceTransaction)
+        }
+        else if(sourceTransaction.amount === targetTransaction.amount){
+            matched.push(sourceTransaction)
+        }
+        else{
+            mismatched.push({
+                id:sourceTransaction.id,
+                sourceAmount: sourceTransaction.amount,
+                targetAmount: targetTransaction.amount
+            })
+        }
     }
-  }
-
-  for (const targetTransaction of target) {
-    if (!sourceIds.has(targetTransaction.id)) {
-      extra.push(targetTransaction);
+    for(let targetTransaction of target){
+        if(!sourceID.has(targetTransaction.id)){
+            extra.push(targetTransaction)
+        }
     }
-  }
 
-  return { matched, mismatched, missing, extra };
+    return { matched, mismatched, missing, extra };
+
 }
+  
 console.log(reconcileTransactions(source, target))
 
 // Requirements:

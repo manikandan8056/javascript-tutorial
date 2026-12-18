@@ -93,9 +93,9 @@ This repository contains a structured roadmap for preparing JavaScript coding in
 - [ ] Rabin-Karp Algorithm
 - [ ] Longest palindrome
 - [ ] Edit distance
-- [ ] Minimum Window Substring
+- [✅] Minimum Window Substring
 - [ ] Wildcard matching
-- [ ] Group anagrams
+- [✅] Group anagrams
 - [ ] Decode encoded string
 - [ ] Generate valid parentheses
 - [ ] Implement `indexOf()` manually
